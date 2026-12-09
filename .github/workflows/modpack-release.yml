@@ -1,7 +1,7 @@
 name: Build modpack release
 
 # Declenche par un tag vX.Y.Z pousse par la console.
-# Les tags launcher-v* ne commencent pas par « v » et ne declenchent donc pas.
+# Les tags launcher-v* ne commencent pas par � v � et ne declenchent donc pas.
 on:
   push:
     tags:
@@ -42,9 +42,69 @@ jobs:
 
           # Liste triee, archive a la racine (manifest.json, modlist.html, overrides/).
           find manifest.json modlist.html overrides -type f -print | LC_ALL=C sort | zip -X -q "$ASSET" -@
+          echo "asset=$ASSET" >> "$GITHUB_OUTPUT"
 
+      - name: Signer l archive
+        env:
+          MODPACK_SIGNING_KEY: ${{ secrets.MODPACK_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MODPACK_SIGNING_KEY:-}" ]; then
+            echo "::error::Secret MODPACK_SIGNING_KEY absent : publication signee impossible."
+            exit 1
+          fi
+          TAG="${GITHUB_REF_NAME}"
+          ASSET="last-town-modpack-${TAG}.zip"
+          printf '%s\n' "$MODPACK_SIGNING_KEY" > "$RUNNER_TEMP/signing-key.pem"
+          python3 -m venv "$RUNNER_TEMP/signenv"
+          "$RUNNER_TEMP/signenv/bin/pip" install --quiet cryptography
+          "$RUNNER_TEMP/signenv/bin/python" - "$ASSET" "$TAG" "$RUNNER_TEMP/signing-key.pem" <<'PY'
+          import base64
+          import hashlib
+          import json
+          import sys
+          import zipfile
+          from pathlib import Path
+
+          from cryptography.hazmat.primitives import serialization
+
+          asset, tag, keyfile = sys.argv[1], sys.argv[2], sys.argv[3]
+          files = {}
+          with zipfile.ZipFile(asset, "r") as zf:
+              for info in zf.infolist():
+                  if info.is_dir() or not info.filename.startswith("overrides/"):
+                      continue
+                  rel = info.filename[len("overrides/"):]
+                  if rel in ("pack-manifest.json", "pack-manifest.sig"):
+                      continue
+                  digest = hashlib.sha256()
+                  with zf.open(info) as src:
+                      for chunk in iter(lambda: src.read(1024 * 1024), b""):
+                          digest.update(chunk)
+                  files[rel] = {"sha256": digest.hexdigest(), "size": info.file_size}
+          if not files:
+              raise SystemExit("Aucun fichier overrides/ dans l archive.")
+          payload = {"schema": 1, "version": tag, "files": files}
+          raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+          key = serialization.load_pem_private_key(Path(keyfile).read_bytes(), password=None)
+          signature = key.sign(raw)
+          Path("pack-manifest.json").write_bytes(raw)
+          Path("pack-manifest.sig").write_bytes(base64.b64encode(signature))
+          with zipfile.ZipFile(asset, "a", compression=zipfile.ZIP_DEFLATED) as zf:
+              zf.write("pack-manifest.json", "pack-manifest.json")
+              zf.write("pack-manifest.sig", "pack-manifest.sig")
+          print(f"Manifeste signe : {len(files)} fichiers")
+          PY
+
+      - name: Ecrire version.json
+        id: version
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          ASSET="last-town-modpack-${TAG}.zip"
           SHA256="$(sha256sum "$ASSET" | awk '{print $1}')"
           SIZE="$(stat -c%s "$ASSET")"
+          MANIFEST_SHA="$(sha256sum pack-manifest.json | awk '{print $1}')"
 
           cat > version.json <<EOF
           {
@@ -52,15 +112,17 @@ jobs:
             "asset": "${ASSET}",
             "sha256": "${SHA256}",
             "size": ${SIZE},
+            "manifest_sha256": "${MANIFEST_SHA}",
+            "require_signature": true,
             "created_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           }
           EOF
 
           printf '%s  %s\n' "$SHA256" "$ASSET" > "${ASSET}.sha256"
 
-          echo "asset=$ASSET" >> "$GITHUB_OUTPUT"
           echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
           echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+          echo "manifest_sha256=$MANIFEST_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Creer la release en brouillon
         uses: softprops/action-gh-release@v2
@@ -76,12 +138,15 @@ jobs:
             Release construite automatiquement par GitHub Actions.
 
             - Archive : `${{ steps.build.outputs.asset }}`
-            - Taille : `${{ steps.build.outputs.size }}` octets
-            - SHA-256 : `${{ steps.build.outputs.sha256 }}`
+            - Taille : `${{ steps.version.outputs.size }}` octets
+            - SHA-256 : `${{ steps.version.outputs.sha256 }}`
+            - Manifeste signe Ed25519 : `pack-manifest.json` (`${{ steps.version.outputs.manifest_sha256 }}`)
 
             Cette release reste en **brouillon** jusqu'a la validation du serveur
             par la console d'administration.
           files: |
             ${{ steps.build.outputs.asset }}
-            version.json
             ${{ steps.build.outputs.asset }}.sha256
+            version.json
+            pack-manifest.json
+            pack-manifest.sig
