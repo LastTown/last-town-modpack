@@ -1,43 +1,43 @@
 {
-    "version": "0.3.0",
-    "tag": "launcher-v0.3.0",
+    "version": "0.3.1",
+    "tag": "launcher-v0.3.1",
     "channel": "stable",
     "preferred": "portable",
-    "published_at": "2026-12-09T18:52:23Z",
-    "notes": "Launcher 0.3.0 : coffre de secrets, confinement, modpack signe, auto-update Linux et comptes hors-ligne multiples.",
+    "published_at": "2026-12-09T23:29:10Z",
+    "notes": "Launcher 0.3.1.",
     "assets": {
         "portable": {
             "name": "LastTownLauncher-windows.zip",
-            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.0/LastTownLauncher-windows.zip",
-            "size": 179388944,
-            "sha256": "119b9e331346ca5787eda0efb85c94b7502da5647f38d6436c16f0a092923ced",
-            "sha512": "0e6d743cda83b5b24a4bca1a4a6f5e6bad55bcce1ff35e979ed6232f203d3707c21fd5e5fbe24b2f09499b893b6811341e1b80eeb8f9c88facf5944b04a83e19"
+            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.1/LastTownLauncher-windows.zip",
+            "size": 179389458,
+            "sha256": "e3dbe3ce4ae77aeac8da241013a642c39c4a91d8c19662a09c6934c966f3c2fc",
+            "sha512": "c66029054f968b3f65d2c92f4cb5b410fcc78cfce7c623f1baef691bc3c80b4bc2c175eb9a7ec0db9463da31b22cabcf187b96ead4c80bb04609956e466b2433"
         },
         "setup": {
-            "name": "LastTownLauncher-Setup-0.3.0.exe",
-            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.0/LastTownLauncher-Setup-0.3.0.exe",
-            "size": 120420387,
-            "sha256": "bb60956f46af8990a2db418e392b373a8ae93dcd3bcd8546fcddb72aa4461e9b",
-            "sha512": "7225482e5c084a38451b7d90b3932bfaf3210183731fa88c9216d18efffbec2d54f914317c78e2a42be36e6206a36b618741d05e4219bfc984b772af1d550fd2"
+            "name": "LastTownLauncher-Setup-0.3.1.exe",
+            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.1/LastTownLauncher-Setup-0.3.1.exe",
+            "size": 120412120,
+            "sha256": "b65016ad3610787c16432755034f8d95edab09b386d073601178a3d9c91661f5",
+            "sha512": "7d0e42c49f9868928224b8f8595ec9cf578cd9e52f43f181a2c86c8da36500915fde5a48bbea7c8e01cfa6e89f02688fee1bed2ea19bfb96df24c70f25bc9d18"
         },
         "linux": {
             "name": "LastTownLauncher-linux.zip",
-            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.0/LastTownLauncher-linux.zip",
-            "size": 361946198,
-            "sha256": "c8e5a33f1832a7018d15010b75ba7c474ce5a407f6f68af2f57a41feef804b28",
-            "sha512": "66823ea9296073b1914ebe1a9596b09f3bdfdaab9efd126cd316f1c05200154ce542a043766955ffe1fdeee11104e6b23189b6a002a81550af00614a1d58bdf8"
+            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.1/LastTownLauncher-linux.zip",
+            "size": 361947778,
+            "sha256": "3a6bf73e4d99c83c7936fecf98e5ab7eb6e0cabcf172c30df17ce49dbf3af717",
+            "sha512": "4eec53e9d8de756947b38c3265ee3f7642653217d3b211edf8c986a34805b598958859826244f7f974f02d486f7dbabf0ea3d11c468b117024a07750a5dd39a0"
         },
         "linux-deb": {
-            "name": "last-town-launcher_0.3.0_amd64.deb",
-            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.0/last-town-launcher_0.3.0_amd64.deb",
-            "size": 167969202,
-            "sha256": "6ea71b8d1df586ea2785b884ab8d94414f20e31bdf79d9f9714dbecf58189589",
-            "sha512": "ffac0f83ebad87d8d4ffd0c09ea1ae31fcb9b71454cdf00548e940aa2d0577899b071a9bf30bd757aff2946aba7273f4d5e553423d6808e46cd38e9aaedb3f2f"
+            "name": "last-town-launcher_0.3.1_amd64.deb",
+            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.1/last-town-launcher_0.3.1_amd64.deb",
+            "size": 167967324,
+            "sha256": "a981bae45954625bcacc3dc9451fdc293e6ddd4476aaefb9d11be70f37306682",
+            "sha512": "1c21738f9ec520398b80cb751e9f9ef84edd2190071d868c87d5d69c5530b829d27feffa129905d48295010aec091654a629f7a56fcaefceab120e8c6c1dc10d"
         }
     },
     "asset": "LastTownLauncher-windows.zip",
-    "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.0/LastTownLauncher-windows.zip",
-    "size": 179388944,
-    "sha256": "119b9e331346ca5787eda0efb85c94b7502da5647f38d6436c16f0a092923ced",
-    "sha512": "0e6d743cda83b5b24a4bca1a4a6f5e6bad55bcce1ff35e979ed6232f203d3707c21fd5e5fbe24b2f09499b893b6811341e1b80eeb8f9c88facf5944b04a83e19"
+    "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.1/LastTownLauncher-windows.zip",
+    "size": 179389458,
+    "sha256": "e3dbe3ce4ae77aeac8da241013a642c39c4a91d8c19662a09c6934c966f3c2fc",
+    "sha512": "c66029054f968b3f65d2c92f4cb5b410fcc78cfce7c623f1baef691bc3c80b4bc2c175eb9a7ec0db9463da31b22cabcf187b96ead4c80bb04609956e466b2433"
 }
