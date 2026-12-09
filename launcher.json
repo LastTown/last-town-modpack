@@ -1,32 +1,43 @@
 {
-    "version": "0.2.3",
-    "tag": "launcher-v0.2.3",
+    "version": "0.3.0",
+    "tag": "launcher-v0.3.0",
     "channel": "stable",
     "preferred": "portable",
-    "published_at": "2026-10-30T10:35:07Z",
-    "notes": "Launcher 0.2.3 : nouvelle interface hybride, verification SHA-256 des fichiers, sauvegardes du modpack, mode hors-ligne automatique et retrait du mod clanwar.",
+    "published_at": "2026-12-09T18:52:23Z",
+    "notes": "Launcher 0.3.0 : coffre de secrets, confinement, modpack signe, auto-update Linux et comptes hors-ligne multiples.",
     "assets": {
         "portable": {
             "name": "LastTownLauncher-windows.zip",
-            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.2.3/LastTownLauncher-windows.zip",
-            "size": 175266454,
-            "sha256": "20228d37fd99feb250ff4349e480c54d80fd2701b5460c643a6214f270fcd0ca"
+            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.0/LastTownLauncher-windows.zip",
+            "size": 179388944,
+            "sha256": "119b9e331346ca5787eda0efb85c94b7502da5647f38d6436c16f0a092923ced",
+            "sha512": "0e6d743cda83b5b24a4bca1a4a6f5e6bad55bcce1ff35e979ed6232f203d3707c21fd5e5fbe24b2f09499b893b6811341e1b80eeb8f9c88facf5944b04a83e19"
         },
         "setup": {
-            "name": "LastTownLauncher-Setup-0.2.3.exe",
-            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.2.3/LastTownLauncher-Setup-0.2.3.exe",
-            "size": 117516171,
-            "sha256": "ab27c4e58a500f4514318abbde9c274cf36ee2840d17b5d5c059d2174178cf99"
+            "name": "LastTownLauncher-Setup-0.3.0.exe",
+            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.0/LastTownLauncher-Setup-0.3.0.exe",
+            "size": 120420387,
+            "sha256": "bb60956f46af8990a2db418e392b373a8ae93dcd3bcd8546fcddb72aa4461e9b",
+            "sha512": "7225482e5c084a38451b7d90b3932bfaf3210183731fa88c9216d18efffbec2d54f914317c78e2a42be36e6206a36b618741d05e4219bfc984b772af1d550fd2"
         },
         "linux": {
-            "name": "last-town-launcher_0.2.3_amd64.deb",
-            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.2.3/last-town-launcher_0.2.3_amd64.deb",
-            "size": 161442194,
-            "sha256": "701f2d911d10cc447487c49d0e8e7d14c6f441beed3159730593c9a8a6561872"
+            "name": "LastTownLauncher-linux.zip",
+            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.0/LastTownLauncher-linux.zip",
+            "size": 361946198,
+            "sha256": "c8e5a33f1832a7018d15010b75ba7c474ce5a407f6f68af2f57a41feef804b28",
+            "sha512": "66823ea9296073b1914ebe1a9596b09f3bdfdaab9efd126cd316f1c05200154ce542a043766955ffe1fdeee11104e6b23189b6a002a81550af00614a1d58bdf8"
+        },
+        "linux-deb": {
+            "name": "last-town-launcher_0.3.0_amd64.deb",
+            "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.0/last-town-launcher_0.3.0_amd64.deb",
+            "size": 167969202,
+            "sha256": "6ea71b8d1df586ea2785b884ab8d94414f20e31bdf79d9f9714dbecf58189589",
+            "sha512": "ffac0f83ebad87d8d4ffd0c09ea1ae31fcb9b71454cdf00548e940aa2d0577899b071a9bf30bd757aff2946aba7273f4d5e553423d6808e46cd38e9aaedb3f2f"
         }
     },
     "asset": "LastTownLauncher-windows.zip",
-    "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.2.3/LastTownLauncher-windows.zip",
-    "size": 175266454,
-    "sha256": "20228d37fd99feb250ff4349e480c54d80fd2701b5460c643a6214f270fcd0ca"
+    "url": "https://github.com/LastTown/last-town-modpack/releases/download/launcher-v0.3.0/LastTownLauncher-windows.zip",
+    "size": 179388944,
+    "sha256": "119b9e331346ca5787eda0efb85c94b7502da5647f38d6436c16f0a092923ced",
+    "sha512": "0e6d743cda83b5b24a4bca1a4a6f5e6bad55bcce1ff35e979ed6232f203d3707c21fd5e5fbe24b2f09499b893b6811341e1b80eeb8f9c88facf5944b04a83e19"
 }
